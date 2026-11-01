@@ -1,0 +1,6 @@
+{
+  "name": "minimax-code",
+  "version": "0.1.0",
+  "description": "Drive the MiniMax Code desktop app over CDP: MiniMax H3 / Hailuo video generation",
+  "opencli": ">=2.0.2"
+}

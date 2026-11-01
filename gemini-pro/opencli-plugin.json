@@ -1,0 +1,6 @@
+{
+  "name": "gemini-pro",
+  "version": "0.1.0",
+  "description": "Google AI Pro/Ultra from the CLI: Veo video in Gemini, Google Flow image/video generation (opencli plugin)",
+  "opencli": ">=2.0.2"
+}

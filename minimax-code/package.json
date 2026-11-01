@@ -1,0 +1,10 @@
+{
+  "name": "opencli-plugin-minimax-code",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Drive the MiniMax Code desktop app over CDP: MiniMax H3 / Hailuo video generation",
+  "peerDependencies": {
+    "@jackwener/opencli": ">=2.0.2"
+  },
+  "license": "MIT"
+}
