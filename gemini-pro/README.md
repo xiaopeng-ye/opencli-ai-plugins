@@ -10,11 +10,11 @@ Extends the official `opencli gemini` site and adds a `flow` site:
 |---|---|
 | `opencli gemini video <prompt>` | Veo video in the Gemini app (16:9 / 9:16, optional reference image) |
 | `opencli gemini video-get <url>` | Wait for / download videos of a Gemini conversation (pairs with `--async`) |
-| `opencli flow image <prompt>` | Nano Banana images in Google Flow (5 ratios, x1–x4, model choice, reference images) |
-| `opencli flow video <prompt>` | Veo 3.1 (Lite / Fast / Quality) or Omni videos in Google Flow |
+| `opencli flow image <prompt>` | Nano Banana images in Google Flow (14 ratios, x1–x4, model choice, reference images) |
+| `opencli flow video <prompt>` | Omni 1.2 Flash or Veo 3.1 Lite videos in Google Flow |
 | `opencli flow projects` | List Flow projects |
 | `opencli flow media --project <id>` | List media in a project |
-| `opencli flow download [ids] --project <id>` | Download originals (1K images, mp4 videos) |
+| `opencli flow download [ids] --project <id>` | Download originals (images up to 2K, mp4 videos) |
 
 The built-in commands keep working alongside: `gemini ask`, `gemini image`
 (Nano Banana in the Gemini app), `gemini deep-research`, `notebooklm …`.
@@ -41,9 +41,9 @@ url=$(opencli gemini video "timelapse of a city at night" --async | jq -r '.data
 opencli gemini video-get "$url"
 
 # Google Flow
-opencli flow image "a watercolor fox reading a book" --ratio 3:4 --count 2 --model nano-banana-pro
+opencli flow image "a watercolor fox reading a book" --ratio 3:4 --count 2 --model nano-banana-3
 opencli flow image "put this character in a snowy forest" --ref ./character.png
-opencli flow video "drone shot over a misty fjord at sunrise" --model veo-3.1-fast --project <id>
+opencli flow video "drone shot over a misty fjord at sunrise" --model veo-3.1-lite --project <id>
 opencli flow media --project <id> --kind video
 opencli flow download --project <id> --kind image --out ./assets
 ```
@@ -54,9 +54,11 @@ Output is opencli's JSON envelope (`{"ok":true,"data":[…]}`); use `-f table|ya
 
 | Flow `image --model` | Flow `video --model` |
 |---|---|
-| `nano-banana-2.1`, `nano-banana-pro`, `nano-banana-2-lite` | `omni-flash`, `veo-3.1-lite`, `veo-3.1-fast`, `veo-3.1-quality` |
+| `nano-banana-3`, `nano-banana-2.1`, `nano-banana-2-lite` | `omni-flash`, `veo-3.1-lite` |
 
-Any display name shown in Flow's model picker also works (substring match).
+Any display name shown in Flow's agent settings also works (all its words must match).
+Flow offers `nano-banana-2-lite` only for 16:9, 4:3, 1:1, 3:4 and 9:16. Resolution (1K / 2K) and
+thinking level are not options here; the project's own setting is kept (new projects: 2K).
 
 ## How it works / caveats
 
@@ -64,8 +66,8 @@ Any display name shown in Flow's model picker also works (substring match).
   until `<video>` renders → download with your browser cookies (Node side, no size limit).
 - **Flow**: generation goes through Flow's creation agent (`StreamChat`, guarded by
   reCAPTCHA Enterprise), so the plugin drives the real page. Before each run it saves
-  the project's agent settings (auto-confirm = never, ratio, count, model), so those
-  settings persist on that project.
+  the project's agent settings (confirm before generating = never, ratio, count, model), so
+  those settings persist on that project. If Flow's agent switch is off, it is turned on.
 - Flow's send button only accepts trusted input → `flow image|video` run in a
   **foreground** window by default; keep it uncovered while submitting.
 - Commands that need trusted clicks (`flow image|video`, `gemini video --image`) bring their tab

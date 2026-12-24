@@ -2,7 +2,7 @@
 import { cli, Strategy } from '@jackwener/opencli/registry';
 import { ArgumentError, EmptyResultError } from '@jackwener/opencli/errors';
 import { resolveOutputDir } from './lib/common.js';
-import { DEFAULT_FLOW_DIR, FLOW_DOMAIN, getMediaItems, openProject, saveFlowMedia } from './lib/flow.js';
+import { DEFAULT_FLOW_DIR, FLOW_DOMAIN, listMedia, openProject, saveFlowMedia } from './lib/flow.js';
 
 cli({
     site: 'flow',
@@ -25,8 +25,7 @@ cli({
     func: async (page, kwargs) => {
         if (!kwargs.project || kwargs.project === 'new') throw new ArgumentError('--project must be an existing project id or URL');
         const projectId = await openProject(page, kwargs.project);
-        await page.sleep(2);
-        let items = await getMediaItems(page);
+        let items = await listMedia(page);
         if (kwargs.kind) items = items.filter((m) => m.kind === kwargs.kind);
         const wanted = String(kwargs.ids ?? '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
         if (wanted.length) items = items.filter((m) => wanted.some((w) => m.id.startsWith(w)));

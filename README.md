@@ -10,7 +10,7 @@ a prompt goes in, a file lands on disk, and the output is JSON that an agent suc
 Codex can read.
 
 ```bash
-opencli flow image "a watercolor fox reading a book" --ratio 3:4 --model nano-banana-pro
+opencli flow image "a watercolor fox reading a book" --ratio 3:4 --model nano-banana-3
 opencli gemini video "a paper boat drifting down a rainy street, cinematic"
 opencli minimax-code video "a white egret takes off from a misty lake at dawn" --model hailuo-2.3
 ```
@@ -24,8 +24,8 @@ opencli minimax-code video "a white egret takes off from a misty lake at dawn" -
 
 What you can generate:
 
-- **Images**: Nano Banana 2.1 / Pro / 2 Lite in Flow. 5 aspect ratios, 1–4 images per run, reference images (this covers what Whisk used to do), 1K originals.
-- **Video, Google**: Veo in the Gemini app (16:9 or 9:16, optional image-to-video). Veo 3.1 Lite / Fast / Quality or Omni in Flow.
+- **Images**: Nano Banana 3 / 2.1 / 2 Lite in Flow. 14 aspect ratios, 1–4 images per run, reference images (this covers what Whisk used to do), originals up to 2K.
+- **Video, Google**: Veo in the Gemini app (16:9 or 9:16, optional image-to-video). Omni 1.2 Flash or Veo 3.1 Lite in Flow.
 - **Video, MiniMax**: MiniMax H3 / H3-Max / Hailuo-2.3. 6 aspect ratios, 768P–2K, 5–15 s, reference images.
 
 opencli's built-in commands keep working alongside, for example `gemini ask`, `gemini image`,

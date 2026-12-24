@@ -8,7 +8,7 @@ cli({
     name: 'image',
     access: 'write',
     description: 'Generate images (Nano Banana) in Google Flow and save the originals locally',
-    example: 'opencli flow image "a watercolor fox reading a book" --ratio 3:4 --count 2 --model nano-banana-pro',
+    example: 'opencli flow image "a watercolor fox reading a book" --ratio 3:4 --count 2 --model nano-banana-3',
     domain: FLOW_DOMAIN,
     strategy: Strategy.COOKIE,
     browser: true,

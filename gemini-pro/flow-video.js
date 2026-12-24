@@ -8,7 +8,7 @@ cli({
     name: 'video',
     access: 'write',
     description: 'Generate videos (Veo 3.1 / Omni) in Google Flow and save them locally',
-    example: 'opencli flow video "drone shot over a misty fjord at sunrise" --model veo-3.1-fast',
+    example: 'opencli flow video "drone shot over a misty fjord at sunrise" --model veo-3.1-lite',
     domain: FLOW_DOMAIN,
     strategy: Strategy.COOKIE,
     browser: true,
